@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QR Code</title>
+  <style>
+    body { background: #f1f2f6; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; }
+    input { width: 300px; padding: 12px; border-radius: 8px; border: 1px solid #ddd; margin-bottom: 15px; }
+    #qrcode { margin-top: 20px; }
+    button { padding: 10px 20px; background: #00d2d3; color: white; border: none; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <input type="text" id="text" placeholder="Enter text or URL" value="https://lateef-sonibare.vercel.app">
+  <button onclick="generateQR()">Generate QR</button>
+  <div id="qrcode"></div>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode.js@1.0.0/lib/qrcode.min.js"></script>
+  <script>
+    function generateQR() {
+      document.getElementById('qrcode').innerHTML = '';
+      new QRCode(document.getElementById('qrcode'), {
+        text: document.getElementById('text').value,
+        width: 200,
+        height: 200,
+        colorDark: "#00d2d3",
+        colorLight: "#ffffff"
+      });
+    }
+    generateQR();
+  </script>
+</body>
+</html>
